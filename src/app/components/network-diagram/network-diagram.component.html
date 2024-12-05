@@ -1,0 +1,41 @@
+<div class="network-diagram-wrapper">
+<div class="network-diagram-container">
+    <!-- Dibujar estaciones -->
+    <div *ngFor="let station of stations" 
+    class="station" 
+    [style.left.px]="station.x" 
+    [style.top.px]="station.y" 
+    [style.width.px]="station.width" 
+    [style.height.px]="station.height">
+ <div class="station-label">{{ station.name }}</div>
+
+ <!-- Tareas dentro de cada estación -->
+ <div *ngFor="let task of station.tasks" 
+      class="task-node" 
+      [style.left.px]="task.x" 
+      [style.top.px]="task.y">
+   <!-- Figura que encierra la tarea -->
+   <div class="task-container">
+     <div class="task-circle" [style.background-color]="task.color">
+       <span>{{ task.name }}</span>
+     </div>
+     <div class="task-time">{{ task.time }}s</div>
+   </div>
+ </div>
+</div>
+
+  
+    <!-- Dibujar las flechas entre las tareas -->
+    <svg class="arrows" [attr.width]="1200" [attr.height]="800">
+      <g *ngFor="let link of links">
+        <line [attr.x1]="link.from.x + 25" 
+              [attr.y1]="link.from.y + 25" 
+              [attr.x2]="link.to.x + 25" 
+              [attr.y2]="link.to.y + 25" 
+              stroke="black" 
+              stroke-width="2" />
+        <polygon [attr.points]="getArrowPoints(link.from, link.to)" fill="black" />
+      </g>
+    </svg>
+  </div>
+</div>

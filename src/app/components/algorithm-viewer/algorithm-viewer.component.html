@@ -1,0 +1,42 @@
+<div class="container">
+    <h2>Ver Algoritmo</h2>
+    
+    <!-- Mostrar las ecuaciones paso a paso -->
+    <div class="equations">
+      <h3>Ecuaciones del Algoritmo</h3>
+      <div><strong>C (Tiempo por unidad):</strong></div>
+      <div>
+        <pre>
+          C = Tiempo Total * 60 (seg/min) / Unidades por Día
+        </pre>
+      </div>
+      <div><strong>NT (Número de estaciones):</strong></div>
+      <div>
+        <pre>
+          NT = Unidades por Día / C
+        </pre>
+      </div>
+      <div><strong>Eficiencia:</strong></div>
+      <div>
+        <pre>
+          Eficiencia = (Tiempo Total de las Tareas / Tiempo Total Disponible en las Estaciones) * 100
+        </pre>
+      </div>
+    </div>
+  
+    <!-- Mostrar los resultados -->
+    <div *ngIf="resultadoC !== null || resultadoNT !== null">
+      <h3>Resultados</h3>
+      <p><strong> (total de tiempos):</strong> {{ totalTaskTime }}</p>
+
+      <p><strong>C (Tiempo por unidad):</strong> {{ resultadoC }} segundos por unidad</p>
+      <p><strong>NT (Número de estaciones):</strong> {{ resultadoNT }}</p>
+      
+      <div *ngIf="resultadoEficiencia !== null">
+        <h3>Eficiencia</h3>
+        <p><strong>Eficiencia:</strong> {{ resultadoEficiencia }}%</p>
+        <p><strong>Clasificación:</strong> {{ eficienciaClasificacion }}</p>
+      </div>
+    </div>
+  </div>
+  

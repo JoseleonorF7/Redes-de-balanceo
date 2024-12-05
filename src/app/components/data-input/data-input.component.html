@@ -1,0 +1,67 @@
+<div class="asistencia-container">
+    <h2 class="titulo-principal">Redes de Balanceo - Ingreso de Datos</h2>
+  
+    <!-- Formulario para ingreso de datos -->
+    <form (ngSubmit)="onSubmit()" [formGroup]="dataForm">
+      <!-- Tabla de tareas -->
+      <div class="detail-panel">
+        <div class="detail-header">
+          <h5 class="titulo-tabla">Tabla de Tareas</h5>
+        </div>
+  
+        <div class="detail-content">
+          <table class="table custom-table">
+            <thead>
+              <tr>
+                <th>Tarea</th>
+                <th>Nombre</th>
+                <th>Tiempo (s)</th>
+                <th>Predecesores</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody formArrayName="tasks">
+              <tr *ngFor="let task of tasks.controls; let i = index" [formGroupName]="i">
+                <td>{{ i + 1 }}</td>
+                <td><input type="text" placeholder="Nombre" formControlName="name" /></td>
+                <td><input type="number" placeholder="Tiempo (s)" formControlName="time" /></td>
+                <td><input type="text" placeholder="Predecesores (coma separados)" formControlName="predecessors" /></td>
+                <td>
+                  <button type="button" class="custom-button" (click)="removeTask(i)">Eliminar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button type="button" class="custom-button" (click)="addTask()">Agregar Tarea</button>
+        </div>
+      </div>
+  
+      <!-- Configuración -->
+      <div class="detail-panel">
+        <div class="detail-header">
+          <h5 class="titulo-tabla">Configuración</h5>
+        </div>
+        <div class="detail-content">
+          <label for="units" class="label-filtro">Unidades por día:</label>
+          <input id="units" type="number" formControlName="unitsPerDay" class="select-filtro" />
+  
+          <label for="time" class="label-filtro">Tiempo por día ():</label>
+          <input id="time" type="number" formControlName="timePerDay" class="select-filtro" />
+        </div>
+      </div>
+  
+      <!-- Botón para enviar -->
+      <div class="filter-container">
+        <button type="submit" class="custom-button" [disabled]="dataForm.invalid">Calcular</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rules-container">
+    <h4>Reglas del Algoritmo</h4>
+    <ul>
+      <li><strong>Precedencia:</strong> Las tareas deben respetar el orden definido por sus dependencias.</li>
+      <li><strong>Tiempo de Ciclo:</strong> El tiempo total de las tareas asignadas a una estación no puede exceder el tiempo de ciclo.</li>
+    </ul>
+  </div>
+  

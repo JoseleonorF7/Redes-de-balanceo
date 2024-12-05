@@ -1,0 +1,107 @@
+/* Header */
+header {
+    font-family: 'Times New Roman', Times, serif;
+    background: linear-gradient(to bottom, #30497e, #77d6fc);
+    color: #faf5f5;
+    height: 100px; /* Reducir la altura del header */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.custom-icon {
+    width: 100px;
+    height: 100px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-bottom: 10px;
+}
+
+.title h2 {
+    font-size: 40px;
+    margin: 0;
+}
+
+/* Navbar */
+.navbar-custom {
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(to bottom, #77d6fc, #30497e);
+    padding: 20px;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.navbar-nav {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 0 20px;
+}
+
+.nav-link {
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+    background: linear-gradient(to bottom, #30497e, #77d6fc);
+    border-radius: 25px;
+    padding: 10px 20px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.nav-link:hover {
+    background: #30497e;
+    color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title h2 {
+        font-size: 24px;
+    }
+
+    .nav-item {
+        margin: 10px 5px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        flex-direction: column;
+    }
+
+    .title h2 {
+        font-size: 18px;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+
+    .nav-link {
+        width: 100%;
+        text-align: center;
+    }
+}
