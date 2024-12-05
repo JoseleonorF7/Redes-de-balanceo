@@ -4,6 +4,7 @@ import { BalanceService } from '../../services/balance.service';
 import { TaskDependencyService } from '../../services/task-dependency.service';
 import { map } from 'rxjs';
 import { switchMap } from 'rxjs';
+import { combineLatest } from 'rxjs';
 
 interface Station {
   name: string;
@@ -38,30 +39,29 @@ export class NetworkDiagramComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Suscripción para obtener las tareas y estaciones de forma secuencial
-    this.taskDependencyService.tasks$.pipe(
-      map((tasks: any[]) => tasks.map(task => ({ ...task, x: 0, y: 0 }))), // Establecer coordenadas predeterminadas
-      switchMap((tasks) => {
-        this.tasks = tasks; // Asignar las tareas
-        console.log(this.tasks, 'TAREAS EN NETWORK');
-    
-        // Procesar tareas antes de las estaciones
-        this.positionTasks();
-        this.createLinks();
-      //  this.assignColorsToTasks();
-    
-        // Ahora obtener las estaciones
-        return this.stationDataService.getStations();
-      })
-    ).subscribe((stations) => {
-      this.assignTasksToStations(stations); // Asignar las tareas a las estaciones
-      console.log('Estaciones y sus tareas:', this.stations);
-    });
-  
-    // Suscripción para obtener las dependencias (independiente)
-    this.taskDependencyService.dependencies$.subscribe((dependencies) => {
+    // Combinar la carga de tareas y dependencias
+    combineLatest([
+      this.taskDependencyService.tasks$.pipe(
+        map((tasks: any[]) => tasks.map(task => ({ ...task, x: 0, y: 0 })))
+      ),
+      this.taskDependencyService.dependencies$
+    ]).subscribe(([tasks, dependencies]) => {
+      this.tasks = tasks;
       this.dependencies = dependencies;
-      console.log(this.dependencies, 'DEPENDENCIAS EN NETWORK');
+  
+      console.log('Tareas:', this.tasks);
+      console.log('Dependencias:', this.dependencies);
+  
+      // Procesar tareas y dependencias juntas
+      this.positionTasks();
+      this.createLinks();
+      this.assignColorsToTasks();
+  
+      // Obtener estaciones después de procesar tareas
+      this.stationDataService.getStations().subscribe((stations) => {
+        this.assignTasksToStations(stations);
+        console.log('Estaciones y sus tareas:', this.stations);
+      });
     });
   }
   
